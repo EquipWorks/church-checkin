@@ -12,28 +12,29 @@
 <p align="center">
   <a href="https://demo.church4christ.org/en/sandbox"><b>Live demo</b></a> ·
   <a href="https://github.com/EquipWorks/church4christ">Church4Christ</a> ·
-  <a href="https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/setup.md">Setup guide</a> ·
+  <a href="https://github.com/EquipWorks/church4christ/blob/v1.9.2/docs/setup.md">Setup guide</a> ·
   <a href="#中文简介">中文简介</a> ·
   <a href="https://equipworks.org">EquipWorks</a>
 </p>
 
-[![Release](https://img.shields.io/badge/release-v1.9.1-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/releases/tag/v1.9.1)
+[![Release](https://img.shields.io/badge/release-v1.9.2-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/releases/tag/v1.9.2)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-317c67?labelColor=143c35)](LICENSE)
-[![12 languages](https://img.shields.io/badge/languages-12-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/i18n.md)
+[![12 languages](https://img.shields.io/badge/languages-12-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/blob/v1.9.2/docs/i18n.md)
 [![Runs on Cloudflare Workers](https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-416889?labelColor=143c35)](https://workers.cloudflare.com/)
 
-**A kids check-in kiosk for your church. Parents check children in on a tablet and get a pickup code; your children's ministry team sees who is in the room right now.**
+**A kids check-in kiosk for your church. Parents check children in on a tablet, and your children's ministry team sees who checked in today. Your church chooses whether to record pickup with codes.**
 
 This repository is the **Children Check-in** edition of [Church4Christ](https://github.com/EquipWorks/church4christ), an open-source
 church management system and website. It contains no separate code: the quick start below
-installs Church4Christ v1.9.1 with only the Children Check-in features switched on (People & Households, Children Check-in).
+installs Church4Christ v1.9.2 with only the Children Check-in features switched on (People & Households, Children Check-in).
 Everything else stays off until you turn it on.
 
 ## What you get
 
 - **Self-serve kiosk on any tablet browser.** A parent searches by a child's name or their own phone number, taps the children they are dropping off, and checks in.
-- **Pickup codes instead of badge printers.** Each check-in gets a 4-character code shown on screen; siblings checked in together share one code, and the code guards checkout.
-- **A live roster for staff.** The Today tab lists every check-in with its code and times, with one-click staff checkout when a parent has lost the code.
+- **Pickup codes instead of badge printers.** By default, families get a 4-character code on screen. Siblings checked in together share one code. The kiosk asks for it at checkout.
+- **Or check-in only.** If your church does not record pickup, choose **Check-in only** under **Children → Kiosk → Pickup**. Families then get no code, and the website does not check who collects a child.
+- **A roster of today's check-ins.** The Today tab lists every check-in of the day. If you record pickup, it also shows codes and checkout times, with one-click staff checkout when a parent has lost the code.
 - **Real numbers.** The dashboard shows this week's count, a 4-week average, distinct children this month, and a 12-week attendance chart.
 - **Your classes, your schedule.** Add a class or service, optionally tied to a weekday; retiring one removes it from the kiosk and keeps its history.
 - **Lost tablet? Regenerate the link.** The kiosk runs from a private URL; regenerating it shuts the old device out immediately.
@@ -42,13 +43,13 @@ Everything else stays off until you turn it on.
 
 ## Screenshots
 
-![The kiosk: a parent finds their household by name or phone](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.1/docs/images/public/kiosk-search.png)
+![The kiosk: a parent finds their household by name or phone](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.2/docs/images/public/kiosk-search.png)
 
-![The pickup code shown right after check-in](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.1/docs/images/public/kiosk-code.png)
+![The pickup code shown right after check-in](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.2/docs/images/public/kiosk-code.png)
 
-![Children's ministry dashboard with the 12-week attendance chart](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.1/docs/images/admin/children-dashboard.png)
+![Children's ministry dashboard with the 12-week attendance chart](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.2/docs/images/admin/children-dashboard.png)
 
-![Today's live roster with pickup codes and staff checkout](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.1/docs/images/admin/children-today.png)
+![Today's live roster with pickup codes and staff checkout](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.2/docs/images/admin/children-today.png)
 
 ## Try the live demo
 
@@ -60,7 +61,7 @@ You need [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/) 26.14.0 
 These commands work in macOS and Linux terminals and in Windows PowerShell.
 
 ```bash
-git clone --depth 1 --branch v1.9.1 https://github.com/EquipWorks/church4christ.git my-church
+git clone --depth 1 --branch v1.9.2 https://github.com/EquipWorks/church4christ.git my-church
 cd my-church
 npm ci
 npm run onboard -- --preset checkin
@@ -84,7 +85,8 @@ computer, sign-in links print to the terminal instead of being emailed.
 
 ## Good to know
 
-- There is no label printing; the pickup code is shown on screen.
+- There is no label printing. If you record pickup, the code is shown on screen.
+- With **Check-in only**, the Today tab shows who was checked in, not who is in the room now.
 - Only children recorded in a household check in. Adult service headcounts come from the separate Service Attendance feature, which uses the service types from Volunteer Scheduling; turn both on later in **Settings → Modules** if you want combined adult and child totals.
 
 ## Grow into the full system
@@ -92,30 +94,31 @@ computer, sign-in links print to the terminal instead of being emailed.
 This is the complete Church4Christ codebase with a focused starting point. When you are
 ready, an administrator can turn on more features (sermons, events, volunteers, groups,
 check-in, and more) in **Settings → Modules**, without reinstalling. Upgrades follow the
-main repository's [upgrade guide](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/upgrade.md).
+main repository's [upgrade guide](https://github.com/EquipWorks/church4christ/blob/v1.9.2/docs/upgrade.md).
 
 ## Learn more
 
-- [Children's check-in](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/features/children-checkin.md)
-- [People & households](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/features/people-households.md)
-- [Service attendance (optional add-on)](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/features/service-attendance.md)
-- [Putting it online with Cloudflare](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/setup.md)
+- [Children's check-in](https://github.com/EquipWorks/church4christ/blob/v1.9.2/docs/features/children-checkin.md)
+- [People & households](https://github.com/EquipWorks/church4christ/blob/v1.9.2/docs/features/people-households.md)
+- [Service attendance (optional add-on)](https://github.com/EquipWorks/church4christ/blob/v1.9.2/docs/features/service-attendance.md)
+- [Putting it online with Cloudflare](https://github.com/EquipWorks/church4christ/blob/v1.9.2/docs/setup.md)
 
 ## 中文简介
 
 ### 开源教会儿童报到系统
 
-家长在平板上为孩子报到，拿到接送码；儿童事工同工随时看到现在谁在教室里。
+家长在平板上为孩子报到，儿童事工同工可以看到今天有谁报到。教会可以选择是否用接送码登记接送。
 
 - 自助报到机：任何平板浏览器都能用，按孩子姓名或家长电话查找家庭。
-- 接送码取代打印标签：兄弟姐妹共用一个 4 位码，凭码接走孩子。
-- 同工管理台：今日实时名单、12 周出席图表、班级管理。
+- 接送码取代打印标签：默认发放 4 位接送码，一起报到的兄弟姐妹共用一个，签退时在报到机上输入。
+- 也可以选择「仅登记签到」：不发接送码，也不登记签退，网站不核对由谁接走孩子。名单只显示谁已报到，不显示现在谁在教室里。
+- 同工管理台：今日报到名单、12 周出席图表、班级管理。
 - 平板丢失可一键重新生成报到链接，旧设备立即失效。
 - 家庭资料来自「会友与家庭」，可用 CSV 导入现有名单。
 - 支持 12 种界面语言（含中英文），教会自选要开启的语言。
 
 本仓库是 [Church4Christ](https://github.com/EquipWorks/church4christ) 的单一功能版本，不包含另外的代码。按上面的快速开始安装后，
-得到的是完整的 Church4Christ v1.9.1，只预先开启了这一组功能；以后可以在「设置 → 模块」里开启更多功能。
+得到的是完整的 Church4Christ v1.9.2，只预先开启了这一组功能；以后可以在「设置 → 模块」里开启更多功能。
 
 Church4Christ 是 [EquipWorks](https://equipworks.org/cn) 的项目。EquipWorks 是一个以 AI 为原生开发方式的基督教技术事工，目前仍处于组织筹建阶段。
 
