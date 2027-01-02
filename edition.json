@@ -1,9 +1,9 @@
 {
   "mainRepo": "EquipWorks/church4christ",
-  "version": "v1.9.3",
+  "version": "v1.9.4",
   "preset": "checkin",
   "homepage": "https://demo.church4christ.org/en/sandbox",
-  "description": "Open-source church check-in: a kids check-in kiosk with optional pickup codes, a roster of today's check-ins, and attendance charts. Self-hosted on Cloudflare, 12 interface languages. A Church4Christ edition.",
+  "description": "Open-source church check-in: a kids check-in kiosk with optional pickup codes, a roster of today's check-ins, and attendance charts. Self-hosted on Cloudflare, 13 interface languages. A Church4Christ edition.",
   "topics": [
     "church",
     "church-checkin",
